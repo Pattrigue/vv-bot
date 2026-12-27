@@ -39,7 +39,7 @@ func NewRouter(bugs *bugtracker.Tracker) *handler.Mux {
 	r.SlashCommand("/deletebug", h.deleteBug)
 
 	r.Autocomplete("/patchbug", h.autocompleteBug)
-	r.Autocomplete("/fixbug", h.autocompleteBug)
+	r.Autocomplete("/fixbug", h.autocompleteFixBug)
 	r.Autocomplete("/deletebug", h.autocompleteBug)
 
 	r.ButtonComponent(deleteConfirmPrefix+"{id}", h.confirmDelete)

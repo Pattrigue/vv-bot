@@ -5,6 +5,8 @@ import (
 
 	"github.com/disgoorg/disgo/discord"
 	"github.com/disgoorg/disgo/handler"
+
+	"github.com/Pattrigue/VVBot/internal/bugtracker"
 )
 
 var fixBugCommand = discord.SlashCommandCreate{
@@ -14,9 +16,18 @@ var fixBugCommand = discord.SlashCommandCreate{
 		bugOption,
 		discord.ApplicationCommandOptionBool{
 			Name:        "fixed",
-			Description: "False to reopen the bug instead (default: true)",
+			Description: "False to reopen instead; set this first to see fixed bugs (default: true)",
 		},
 	},
+}
+
+// autocompleteFixBug suggests only bugs the command would change: open bugs,
+// or fixed ones if the user has already set "fixed" to false.
+func (h *handlers) autocompleteFixBug(e *handler.AutocompleteEvent) error {
+	fixed, set := e.Data.OptBool("fixed")
+	reopening := set && !fixed
+
+	return h.suggestBugs(e, func(item bugtracker.Item) bool { return item.Complete == reopening })
 }
 
 func (h *handlers) fixBug(data discord.SlashCommandInteractionData, e *handler.CommandEvent) error {

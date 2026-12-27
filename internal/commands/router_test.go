@@ -457,3 +457,25 @@ func TestAutocomplete(t *testing.T) {
 		}
 	}
 }
+
+func TestAutocompleteFixBugOnlySuggestsBugsItWouldChange(t *testing.T) {
+	const bug = `{"name":"bug","type":3,"value":"","focused":true}`
+
+	tests := []struct{ name, options, want string }{
+		{"default", `[` + bug + `]`, "i1"},
+		{"fixing", `[` + bug + `,{"name":"fixed","type":5,"value":true}]`, "i1"},
+		{"reopening", `[` + bug + `,{"name":"fixed","type":5,"value":false}]`, "i2"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			b := newTestBot(t)
+			b.dispatch(t, discord.InteractionTypeAutocomplete, fmt.Sprintf(`{"id":"6","name":"fixbug","options":%s}`, tt.options))
+
+			result := b.discord.data[0].(discord.AutocompleteResult)
+			if got := strings.Join(values(result.Choices), " "); got != tt.want {
+				t.Errorf("got %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
