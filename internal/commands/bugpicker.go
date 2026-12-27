@@ -38,7 +38,7 @@ func (h *handlers) suggestBugs(e *handler.AutocompleteEvent, keep func(bugtracke
 	items, err := h.bugs.List()
 	if err != nil {
 		slog.Error("failed to list bugs for autocomplete", "err", err)
-		return e.AutocompleteResult(nil)
+		return e.AutocompleteResult([]discord.AutocompleteChoice{})
 	}
 
 	items = slices.DeleteFunc(items, func(item bugtracker.Item) bool { return !keep(item) })
@@ -51,7 +51,10 @@ func (h *handlers) suggestBugs(e *handler.AutocompleteEvent, keep func(bugtracke
 func bugChoices(items []bugtracker.Item, query string) []discord.AutocompleteChoice {
 	query = strings.ToLower(strings.TrimSpace(query))
 
-	var open, done []discord.AutocompleteChoice
+	// Not nil, as Discord rejects a null list of choices.
+	open := []discord.AutocompleteChoice{}
+
+	var done []discord.AutocompleteChoice
 
 	for i := len(items) - 1; i >= 0; i-- {
 		item := items[i]

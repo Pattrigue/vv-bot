@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -477,5 +478,23 @@ func TestAutocompleteFixBugOnlySuggestsBugsItWouldChange(t *testing.T) {
 				t.Errorf("got %q, want %q", got, tt.want)
 			}
 		})
+	}
+}
+
+// Discord shows "Loading options failed" unless choices is an array.
+func TestAutocompleteWithoutMatchesSendsAnEmptyList(t *testing.T) {
+	for _, command := range []string{"patchbug", "fixbug", "deletebug"} {
+		b := newTestBot(t)
+		b.dispatch(t, discord.InteractionTypeAutocomplete,
+			fmt.Sprintf(`{"id":"6","name":%q,"options":[{"name":"bug","type":3,"value":"no such bug","focused":true}]}`, command))
+
+		got, err := json.Marshal(b.discord.data[0])
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		if string(got) != `{"choices":[]}` {
+			t.Errorf("%s: got %s", command, got)
+		}
 	}
 }
