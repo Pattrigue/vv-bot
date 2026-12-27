@@ -15,7 +15,6 @@ const checklistItems = `[
 	{"id":"i2","name":"old crash","state":"complete"}
 ]`
 
-// fakeTrello serves a canned in-progress list and records write requests.
 type fakeTrello struct {
 	tracker *Tracker
 
@@ -31,7 +30,6 @@ func (f *fakeTrello) wrote(method, path string) bool {
 	return slices.Contains(f.requests, method+" "+path)
 }
 
-// newFakeTrello starts a server whose list contains the given cards JSON.
 func newFakeTrello(t *testing.T, cardsJSON string) *fakeTrello {
 	t.Helper()
 

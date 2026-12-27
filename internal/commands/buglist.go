@@ -47,8 +47,6 @@ func (h *handlers) bugList(data discord.SlashCommandInteractionData, e *handler.
 	return nil
 }
 
-// formatBugList renders the items as Discord messages, each within the
-// message length limit.
 func formatBugList(items []bugtracker.Item, incompleteOnly bool) []string {
 	var pages []string
 

@@ -9,7 +9,6 @@ import (
 	"github.com/Pattrigue/VVBot/internal/bugtracker"
 )
 
-// Definitions lists every slash command to register with Discord.
 var Definitions = []discord.ApplicationCommandCreate{
 	pingCommand,
 	addBugCommand,
@@ -19,12 +18,10 @@ var Definitions = []discord.ApplicationCommandCreate{
 	deleteBugCommand,
 }
 
-// handlers holds the dependencies of the command handlers.
 type handlers struct {
 	bugs *bugtracker.Tracker
 }
 
-// NewRouter returns the event listener that routes every interaction.
 func NewRouter(bugs *bugtracker.Tracker) *handler.Mux {
 	h := &handlers{bugs: bugs}
 

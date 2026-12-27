@@ -17,7 +17,6 @@ const downloadTimeout = 60 * time.Second
 
 var downloadClient = &http.Client{Timeout: downloadTimeout}
 
-// upload is a downloaded video to attach to the report's post.
 type upload struct {
 	filename string
 	url      string
@@ -82,8 +81,6 @@ func download(url string) ([]byte, error) {
 	return io.ReadAll(resp.Body)
 }
 
-// update builds the post from content, returning any links that didn't fit in
-// the message.
 func (m reportMedia) update(content string) (discord.MessageUpdate, []string) {
 	content, overflow := appendLinks(content, m.links)
 	update := discord.NewMessageUpdate().WithContent(content).WithEmbeds(m.embeds...)
@@ -95,7 +92,6 @@ func (m reportMedia) update(content string) (discord.MessageUpdate, []string) {
 	return update, overflow
 }
 
-// withoutUploads returns the media with every upload replaced by a link.
 func (m reportMedia) withoutUploads() reportMedia {
 	for _, u := range m.uploads {
 		m.links = append(m.links, u.url)

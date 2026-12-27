@@ -83,8 +83,6 @@ func run() error {
 	return nil
 }
 
-// requireEnv returns the values of the named environment variables, or an
-// error listing the ones that are not set.
 func requireEnv(names ...string) (map[string]string, error) {
 	values := make(map[string]string, len(names))
 

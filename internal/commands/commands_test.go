@@ -82,7 +82,6 @@ func isRequired(opt discord.ApplicationCommandOption) bool {
 	return false
 }
 
-// patchbug, fixbug and deletebug all rely on the shared autocompleting bug option.
 func TestBugCommandsUseAutocompletingBugOption(t *testing.T) {
 	if !bugOption.Autocomplete || !bugOption.Required {
 		t.Fatal("bugOption must be a required, autocompleting option")

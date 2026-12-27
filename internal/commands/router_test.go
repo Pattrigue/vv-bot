@@ -21,7 +21,6 @@ import (
 	"github.com/Pattrigue/VVBot/internal/bugtracker"
 )
 
-// fakeDiscord records what the handlers send to Discord.
 type fakeDiscord struct {
 	rest.Rest
 
@@ -79,8 +78,6 @@ func (f *fakeDiscord) lastEdit(t *testing.T) discord.MessageUpdate {
 	return f.edits[len(f.edits)-1]
 }
 
-// fakeTrello serves one bug card and records write requests. While failWrites
-// is set, writes fail.
 type fakeTrello struct {
 	mu         sync.Mutex
 	writes     []string
@@ -131,7 +128,6 @@ func newTestBot(t *testing.T) *testBot {
 	return &testBot{router: NewRouter(bugs), discord: &fakeDiscord{}, trello: trello}
 }
 
-// dispatch sends an interaction, given as its type and data JSON, to the router.
 func (b *testBot) dispatch(t *testing.T, interactionType discord.InteractionType, dataJSON string) {
 	t.Helper()
 
@@ -278,7 +274,6 @@ func TestAddBug(t *testing.T) {
 	}
 }
 
-// addBugWithAttachment runs /addbug with one attachment served from a fake CDN.
 func (b *testBot) addBugWithAttachment(t *testing.T, contentType string, size int, report string) string {
 	t.Helper()
 

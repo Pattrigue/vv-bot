@@ -18,7 +18,6 @@ const (
 	requestTimeout = 10 * time.Second
 )
 
-// Config holds what a Tracker needs to reach the bug list.
 type Config struct {
 	APIKey  string
 	Token   string
@@ -26,13 +25,11 @@ type Config struct {
 	BaseURL string // defaults to the public Trello API
 }
 
-// Tracker gives access to the bug list.
 type Tracker struct {
 	client *trello.Client
 	listID string
 }
 
-// New returns a Tracker for cfg.
 func New(cfg Config) *Tracker {
 	client := trello.NewClient(cfg.APIKey, cfg.Token)
 	client.Client = &http.Client{Timeout: requestTimeout}
@@ -49,7 +46,6 @@ type userError string
 
 func (e userError) Error() string { return string(e) }
 
-// UserMessage returns the text to show a Discord user for err.
 func UserMessage(err error) string {
 	if ue, ok := errors.AsType[userError](err); ok {
 		return string(ue)
@@ -58,7 +54,6 @@ func UserMessage(err error) string {
 	return "An error occurred!"
 }
 
-// List returns every item on the bug list, in checklist order.
 func (t *Tracker) List() ([]Item, error) {
 	checklist, err := t.checklist()
 	if err != nil {
@@ -76,7 +71,6 @@ func (t *Tracker) Get(ref string) (Item, error) {
 	return item, err
 }
 
-// Add appends a new item to the bug list.
 func (t *Tracker) Add(name string) error {
 	checklist, err := t.checklist()
 	if err != nil {
@@ -108,7 +102,6 @@ func (t *Tracker) Patch(ref, report string) (before, after Item, err error) {
 	return before, after, nil
 }
 
-// SetComplete marks an item as fixed or reopens it.
 func (t *Tracker) SetComplete(ref string, complete bool) (Item, error) {
 	checklist, item, err := t.lookup(ref)
 	if err != nil {
@@ -129,7 +122,6 @@ func (t *Tracker) SetComplete(ref string, complete bool) (Item, error) {
 	return item, nil
 }
 
-// Delete permanently removes an item and returns what was deleted.
 func (t *Tracker) Delete(ref string) (Item, error) {
 	checklist, item, err := t.lookup(ref)
 	if err != nil {
@@ -153,7 +145,6 @@ func (t *Tracker) updateItem(checklist *trello.Checklist, itemID string, args tr
 	return nil
 }
 
-// lookup returns the active checklist along with the item identified by ref.
 func (t *Tracker) lookup(ref string) (*trello.Checklist, Item, error) {
 	checklist, err := t.checklist()
 	if err != nil {
@@ -168,7 +159,6 @@ func (t *Tracker) lookup(ref string) (*trello.Checklist, Item, error) {
 	return checklist, item, nil
 }
 
-// checklist returns the single checklist of the single active bug card.
 func (t *Tracker) checklist() (*trello.Checklist, error) {
 	list, err := t.client.GetList(t.listID, trello.Defaults())
 	if err != nil {
@@ -226,7 +216,6 @@ func itemsOf(checklist *trello.Checklist) []Item {
 	return items
 }
 
-// find looks an item up by Trello ID, falling back to its list number.
 func find(items []Item, ref string) (Item, error) {
 	for _, item := range items {
 		if item.ID == ref {

@@ -30,11 +30,11 @@ func TestBugChoices(t *testing.T) {
 		query string
 		want  string
 	}{
-		{"", "c a b"},    // open bugs newest first, fixed last
-		{"login", "c a"}, // text match
-		{"2", "b"},       // list number match
-		{"nothing", ""},  // no match
-		{"SLOW", "c"},    // case-insensitive
+		{"", "c a b"}, // open bugs newest first, fixed last
+		{"login", "c a"},
+		{"2", "b"}, // list number match
+		{"nothing", ""},
+		{"SLOW", "c"},
 	}
 
 	for _, tt := range tests {

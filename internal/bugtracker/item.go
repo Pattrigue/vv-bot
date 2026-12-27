@@ -20,7 +20,6 @@ var (
 	linkRe              = regexp.MustCompile(`<?https?://[^\s<>\])]+>?`)
 )
 
-// Item is a single entry on the bug list.
 type Item struct {
 	ID       string
 	Number   int // 1-based position in the checklist
@@ -28,7 +27,6 @@ type Item struct {
 	Complete bool
 }
 
-// Summary is the item's name without its message link.
 func (i Item) Summary() string {
 	return messageLinkSuffixRe.ReplaceAllString(i.Name, "")
 }
@@ -58,8 +56,6 @@ func ItemName(report, author, messageLink string, hasAttachments bool) string {
 	return fmt.Sprintf("%s [%s]", name, messageLink)
 }
 
-// patchedName swaps the report text in an item name for a new one, keeping the
-// author and message link suffix if present.
 func patchedName(old, report string) string {
 	if i := strings.LastIndex(old, addedBySeparator); i >= 0 {
 		return report + old[i:]

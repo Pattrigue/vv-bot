@@ -12,13 +12,11 @@ import (
 
 const maxMessageLength = 2000 // Discord's limit on a message's content
 
-// responder is an acknowledged interaction that can still be responded to.
 type responder interface {
 	UpdateInteractionResponse(discord.MessageUpdate, ...rest.RequestOpt) (*discord.Message, error)
 	CreateFollowupMessage(discord.MessageCreate, ...rest.RequestOpt) (*discord.Message, error)
 }
 
-// editResponse replaces the deferred response with content.
 func editResponse(e responder, content string) error {
 	_, err := e.UpdateInteractionResponse(discord.NewMessageUpdate().WithContent(truncate(content, maxMessageLength)))
 

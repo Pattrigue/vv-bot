@@ -27,13 +27,10 @@ var bugOption = discord.ApplicationCommandOptionString{
 	Autocomplete: true,
 }
 
-// autocompleteBug suggests bugs matching what the user has typed so far.
 func (h *handlers) autocompleteBug(e *handler.AutocompleteEvent) error {
 	return h.suggestBugs(e, func(bugtracker.Item) bool { return true })
 }
 
-// suggestBugs responds with the bugs that satisfy keep and match what the user
-// has typed so far.
 func (h *handlers) suggestBugs(e *handler.AutocompleteEvent, keep func(bugtracker.Item) bool) error {
 	items, err := h.bugs.List()
 	if err != nil {
